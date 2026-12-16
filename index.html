@@ -185,6 +185,7 @@ footer a{color:var(--blue);font-weight:600}
 .wlform .ck input{min-height:0;width:18px;height:18px;margin-top:3px;flex:none}
 .wlform a{color:#2E7CF6}
 .wlform button{border:0;cursor:pointer;font:inherit;font-weight:700;justify-content:center}
+.wlerr{background:#fff1ec;color:#b2412a;border-radius:12px;padding:12px 14px;font-weight:600;margin:0}
 .wlok{background:#fff;color:#0f2442;border:2px solid #2BC48A;border-radius:22px;padding:26px;margin-top:22px}
 </style>
 </head>
@@ -353,12 +354,8 @@ footer a{color:var(--blue);font-weight:600}
   </div>
   <div>
   <div id="grazie" class="wlok" role="status" hidden><h3 style="margin:0 0 6px">Grazie, siete in lista.</h3><p style="margin:0">Entro un giorno lavorativo vi scriviamo da y.fitasse@bvalue.it per dirvi se c'è posto e quando parte la vostra prova.</p></div>
-  <form id="wlform" class="wlform" action="https://formsubmit.co/y.fitasse@bvalue.it" method="POST">
-    <input type="hidden" name="_subject" value="Lista d'attesa HARI AI">
-    <input type="hidden" name="_template" value="table">
-    <input type="hidden" name="_captcha" value="false">
-    <input type="hidden" name="_next" value="https://www.bvaluehr.com/#grazie">
-    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+  <form id="wlform" class="wlform" novalidate>
+    <input type="text" name="sito_web_2" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="Provenienza" id="fonte" value="sito">
     <label>Nome e cognome<input name="Nome" required autocomplete="name"></label>
     <label>Email aziendale<input type="email" name="Email" required autocomplete="email"></label>
@@ -369,14 +366,18 @@ footer a{color:var(--blue);font-weight:600}
     <label>Settore<input name="Settore" placeholder="Es. manifattura, servizi"></label>
     <label>Software HR di oggi<input name="Software HR" placeholder="Es. Excel, Zucchetti, nessuno"></label>
     <fieldset class="full"><legend>Cosa vorreste fare con l'AI</legend>
-      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Selezione del personale"> Selezione del personale</label>
-      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Formazione"> Formazione</label>
-      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Risposte ai dipendenti"> Risposte ai dipendenti</label>
-      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Trasparenza salariale"> Trasparenza salariale</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Assistente ai dipendenti"> Assistente ai dipendenti</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Assistente all'HR"> Assistente all'HR</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Gestione presenze e assenze"> Gestione presenze e assenze</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Selezione del personale"> Selezione del personale</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Budget e costo del personale"> Budget e costo del personale</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Formazione"> Formazione</label>
+      <label class="ck"><input type="checkbox" name="bisogni" value="Trasparenza salariale"> Trasparenza salariale</label>
     </fieldset>
     <label class="full">Quando pensate di scegliere un nuovo sistema HR<select name="Tempi" required><option value="">Scegliete</option><option>Entro 3 mesi</option><option>Tra 3 e 6 mesi</option><option>Tra 6 e 12 mesi</option><option>Solo curiosità per ora</option></select></label>
     <label class="ck full"><input type="checkbox" name="Privacy" value="Accettata" required> <span>Ho letto l'<a href="privacy-lista.html" target="_blank" rel="noopener">informativa privacy</a> e chiedo di entrare nella lista d'attesa.</span></label>
     <label class="ck full"><input type="checkbox" name="Novita" value="Si"> Voglio ricevere le novità di bValue HR (facoltativo).</label>
+    <p id="wlmsg" class="full wlerr" role="alert" hidden></p>
     <button class="btn p full" type="submit">Entra nella lista d'attesa</button>
   </form>
   </div>
@@ -420,7 +421,7 @@ const mx=55000;
 document.getElementById('bars').innerHTML=[['Factorial','da 18.000 € l\'anno',18000,18000],['Personio','da 18.000 $ l\'anno',18000,18000],['HiBob','28.800-50.400 $ l\'anno',28800,50400]].map(b=>`<div class="br"><div class="lbl">${b[0]}<span>${b[1]}</span></div><div class="t"><i style="left:0;width:${b[2]/mx*100}%"></i>${b[3]>b[2]?`<i class="r" style="left:${b[2]/mx*100}%;width:${(b[3]-b[2])/mx*100}%"></i>`:''}</div></div>`).join('');
 
 const q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('fonte');if(src)document.getElementById('fonte').value=src.slice(0,60);
-if(location.hash==='#grazie'){document.getElementById('grazie').hidden=false;document.getElementById('wlform').hidden=true;document.getElementById('lista').scrollIntoView()}
+document.getElementById('wlform').addEventListener('submit',e=>{e.preventDefault();const f=e.target,m=document.getElementById('wlmsg');if(!f.checkValidity()){m.textContent='Compilate i campi obbligatori e accettate l\'informativa privacy.';m.hidden=false;f.reportValidity();return}m.textContent='Le iscrizioni aprono a breve. Nel frattempo scriveteci a y.fitasse@bvalue.it.';m.hidden=false});
 }
 </script>
 </body>
