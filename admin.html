@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Lista d'attesa - area riservata bValue HR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0F2442;--blue:#2E7CF6;--sky:#EAF3FF;--line:#d6e5fb;--soft:#4f6283;--mint:#2BC48A;--sun:#FFC845;--coral:#FF7A59}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#f7faff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px max(3vw,16px);background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}.logo span{color:var(--blue)}
+.wrap{max-width:1280px;margin:0 auto;padding:24px max(3vw,16px) 64px}
+h1{font-size:26px;margin:0 0 4px}h3{margin:0 0 10px;font-size:15px}
+.muted{color:var(--soft)}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+input,select,textarea{font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{min-height:60px;resize:vertical;margin-top:6px}
+.login{max-width:420px;margin:60px auto;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:28px}
+.login form{display:grid;gap:12px;margin-top:16px}
+#kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:18px 0}
+.k{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px}.k span{display:block;color:var(--soft);font-size:13px}.k b{font-size:26px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-bottom:24px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px}
+.card table{width:100%;border-collapse:collapse}.card td{padding:4px 0;border-top:1px solid #eef3fb}.card td.n{text-align:right;font-weight:700}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 12px}.bar select,.bar input{width:auto;min-width:150px}
+.list{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.list th{background:var(--sky);text-align:left;padding:10px 12px;font-size:13px}
+.list td{padding:12px;border-top:1px solid #eef3fb;vertical-align:top}
+.list td:nth-child(1){width:70px}.list td:nth-child(3){width:190px}.list td:nth-child(4){width:300px}
+.info{display:grid;gap:2px}.info a{color:var(--blue)}
+.cl{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;font-weight:800}
+.cA{background:#dff7ec;color:#137a52}.cB{background:#fff4d6;color:#8a6100}.cC{background:#eef2f8;color:#4f6283}
+.pt{font-size:12px;color:var(--soft);margin-top:4px}
+.mini{margin-top:6px;font-size:13px;color:var(--soft);display:flex;gap:6px;align-items:center}.small{width:70px}
+.saved{color:var(--mint);font-weight:600}
+@media(max-width:820px){.list thead{display:none}.list tr,.list td{display:block;width:auto!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="logo" href="/">b<span>Value</span> HR · lista d'attesa</a><span id="topRight"></span></div>
+
+<div id="vLogin" class="login" hidden>
+  <h1>Area riservata</h1>
+  <p class="muted">Inserite l'email autorizzata: vi mandiamo un link per entrare, senza password.</p>
+  <form id="loginForm"><input id="email" type="email" required placeholder="nome@bvalue.it" autocomplete="email"><button class="btn" type="submit">Mandami il link</button></form>
+  <p id="loginMsg" class="muted"></p>
+</div>
+
+<div id="vSent" class="login" hidden>
+  <h1>Controllate la posta</h1>
+  <p>Abbiamo mandato il link di accesso a <b id="sentTo"></b>. Apritelo da questo stesso browser.</p>
+</div>
+
+<div id="vApp" class="wrap" hidden>
+  <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:end">
+    <div><h1>Lista d'attesa HARI AI</h1><span class="muted">Accesso: <span id="who"></span></span></div>
+    <div style="display:flex;gap:8px"><button id="reload" class="btn g">Aggiorna</button><button id="csv" class="btn g">Scarica CSV</button><button id="logout" class="btn g">Esci</button></div>
+  </div>
+  <p id="loading" class="muted">Carico le iscrizioni...</p>
+  <div id="kpi"></div>
+  <div id="stats"></div>
+  <div class="bar">
+    <select id="fClasse"><option value="">Tutte le classi</option><option>A</option><option>B</option><option>C</option></select>
+    <select id="fStato"><option value="">Tutti gli stati</option></select>
+    <input id="fCerca" placeholder="Cerca azienda, nome, email">
+    <span id="count" class="muted"></span>
+  </div>
+  <table class="list"><thead><tr><th>Classe</th><th>Azienda e contatto</th><th>Stato</th><th>Prossimo passo e note</th></tr></thead><tbody id="rows"></tbody></table>
+  <p class="muted" style="margin-top:14px">Classe A da 70 punti, B da 40 a 69, C sotto 40 o meno di 100 dipendenti. Regole nella strategia, sezione 2.</p>
+</div>
+<script type="module" src="admin-lista.js"></script>
+</body>
+</html>
