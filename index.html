@@ -2,10 +2,9 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>bValue HR · La piattaforma HR con l'intelligenza artificiale</title>
-<meta name="claude:search" content="Proposta di sito web per bValue HR, una piattaforma HR con intelligenza artificiale per aziende sopra i 100 dipendenti. Pagina unica luminosa, bianca e azzurra, con molte schermate illustrate del prodotto: assistente AI, recruiting con AI, formazione, presenze da app, stipendi e trasparenza salariale, confronto dei costi e richiesta di demo. Simile alle landing page dei software HR SaaS.">
+<title>Sito bValue HR</title>
+<meta name="claude:search" content="Proposta di sito web per bValue HR, una piattaforma HR con intelligenza artificiale per aziende sopra i 100 dipendenti. Pagina unica luminosa, bianca e azzurra, con molte schermate illustrate del prodotto: assistente AI, recruiting con AI, formazione, presenze da app, stipendi e trasparenza salariale, confronto dei costi e lista d'attesa per provare gratis l'AI. Simile alle landing page dei software HR SaaS.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -176,6 +175,17 @@ footer{padding:32px max(5vw,16px);font-size:15px;color:var(--soft);border-top:1p
 footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:var(--blue);font-weight:600}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+@media(max-width:900px){.wl{grid-template-columns:minmax(0,1fr)}}
+.wlnote{color:#e8f2ff;font-size:15px;margin-top:18px}
+.wlform{margin-top:22px}
+.wlform fieldset{border:1.5px solid #dbe6f6;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+.wlform legend{font-size:14.5px;font-weight:600;padding:0 6px}
+.wlform .ck{display:flex;gap:10px;align-items:flex-start;font-weight:500}
+.wlform .ck input{min-height:0;width:18px;height:18px;margin-top:3px;flex:none}
+.wlform a{color:#2E7CF6}
+.wlform button{border:0;cursor:pointer;font:inherit;font-weight:700;justify-content:center}
+.wlok{background:#fff;color:#0f2442;border:2px solid #2BC48A;border-radius:22px;padding:26px;margin-top:22px}
 </style>
 </head>
 <body>
@@ -183,15 +193,15 @@ footer a{color:var(--blue);font-weight:600}
 <nav><div class="in">
   <a class="logo" href="#top">b<span>Value</span> HR</a>
   <div class="links"><a href="#ai">HARI AI</a><a href="#benefici">Piattaforma</a><a href="#trasparenza">Trasparenza salariale</a><a href="#costi">Costi</a><a href="#perche">Perché bValue</a><a href="#avvio">Come si parte</a></div>
-  <div class="act"><a class="l" href="https://www.bvalue.it/login">Accedi</a><a class="btn p" href="#demo">Prenota una demo</a></div>
+  <div class="act"><a class="l" href="https://www.bvalue.it/login">Accedi</a><a class="btn p" href="#lista">Lista d'attesa</a></div>
 </div></nav>
 
 <header class="hero band" id="top"><div class="in">
-  <span class="pill"><b>Nuovo</b>HARI AI, l'assistente HR di bValue</span>
+  <span class="pill"><b>100 posti</b>Provate gratis HARI AI, l'assistente HR di bValue</span>
   <h1>L'intelligenza artificiale che lavora <em>insieme</em> al vostro HR.</h1>
   <p class="lead" style="margin-inline:auto">bValue è la piattaforma HR con l'AI dentro: legge i curricula, risponde sui dati del personale, crea la formazione. Una suite completa come quelle delle multinazionali, pensata per le aziende sopra i 100 dipendenti, a un prezzo molto più smart.</p>
-  <div class="cta"><a class="btn p" href="#demo">Prenota una demo gratuita</a><a class="btn g" href="#ai">Scopri HARI AI</a></div>
-  <small>Demo di 30 minuti sul vostro caso, senza impegno.</small>
+  <div class="cta"><a class="btn p" href="#lista">Entra nella lista d'attesa</a><a class="btn g" href="#ai">Scopri HARI AI</a></div>
+  <small>I primi 100 provano HARI AI gratis, sui loro casi veri. Per aziende sopra i 100 dipendenti.</small>
 
   <div class="stage">
     <div class="win" aria-label="Schermata di esempio di bValue con HARI AI">
@@ -299,7 +309,7 @@ footer a{color:var(--blue);font-weight:600}
   <p class="lead" style="margin:0">Costo indicativo di un anno per un'azienda di 300 dipendenti, solo per la base. Recruiting, performance, formazione e AI spesso si pagano a parte.</p>
   <div class="bars" id="bars"></div>
   <p class="src" style="margin-top:14px">Calcolo: prezzo per dipendente al mese × 300 × 12. Prezzi di partenza pubblicati o stimati da terzi, non preventivi: <a href="https://factorial.it/pricing">Factorial</a> (da 5 € al mese), <a href="https://peoplemanagingpeople.com/it/tools/prezzi-personio/">Personio</a> (da 5 $ al mese, People Managing People), <a href="https://www.vendr.com/marketplace/hibob">HiBob</a> (8-14 $ al mese per 100-500 dipendenti, Vendr).</p>
-  <div class="bvbox"><div><h3>bValue: 20 moduli e HARI AI, a un canone su misura</h3><p>Pagate i moduli che usate. Ve lo calcoliamo in demo, sulla vostra azienda.</p></div><a class="btn p" href="#demo">Chiedete il vostro prezzo</a></div>
+  <div class="bvbox"><div><h3>bValue: 20 moduli e HARI AI, a un canone su misura</h3><p>Pagate i moduli che usate. Ve lo calcoliamo sulla vostra azienda, dopo la prova di HARI AI.</p></div><a class="btn p" href="#lista">Entra nella lista d'attesa</a></div>
 </div></section>
 
 <section class="band" id="perche" style="background:var(--sky)"><div class="in">
@@ -324,7 +334,7 @@ footer a{color:var(--blue);font-weight:600}
   <div class="c"><span class="lab">Come si parte</span><h2>Operativi in poche settimane, non in un anno.</h2>
   <p class="lead">Niente progetti di implementazione infiniti: vi segue una persona del team bValue, dall'inizio alla fine.</p></div>
   <div class="steps">
-    <div class="step"><h3>Demo sul vostro caso</h3><p>Partiamo dai vostri problemi di oggi, non da una presentazione standard.</p></div>
+    <div class="step"><h3>Prova di HARI AI</h3><p>Dalla lista d'attesa alla prova gratuita, con una sessione guidata sui vostri problemi di oggi.</p></div>
     <div class="step"><h3>Configurazione</h3><p>Moduli, ruoli, accessi, logo e colori della vostra azienda.</p></div>
     <div class="step"><h3>Caricamento dei dati</h3><p>Anagrafiche e documenti da Excel o dai file del consulente paghe.</p></div>
     <div class="step"><h3>Avvio e supporto</h3><p>Formazione per HR e responsabili, poi assistenza diretta.</p></div>
@@ -332,15 +342,48 @@ footer a{color:var(--blue);font-weight:600}
   <div class="tags"><span>Microsoft</span><span>Google</span><span>Indeed</span><span>LinkedIn Learning</span><span>Provisus</span><span>Excel e CSV</span><span>FTP</span><span>App iOS e Android</span></div>
 </div></section>
 
-<section class="band end" id="demo"><div class="in">
+<section class="band end" id="lista"><div class="in"><span id="demo"></span>
   <a class="logo" href="#top" style="font-size:30px">b<span>Value</span> HR</a>
-  <h2 style="margin-top:22px">Vediamo HARI AI sui vostri dati.</h2>
-  <p class="lead" style="color:#e8f2ff">Una demo di 30 minuti con chi conosce il prodotto. Vi mostriamo l'AI al lavoro sul vostro caso e vi diciamo quanto costerebbe bValue per la vostra azienda.</p>
-  <ul><li>Demo gratuita e senza impegno</li><li>Prezzo su misura, solo per i moduli che usate</li><li>Avvio e formazione seguiti dal team bValue</li><li>Un riferimento diretto, in italiano</li></ul>
-  <div class="endcard"><div><h3 style="margin:0 0 4px">L'intelligenza artificiale che lavora insieme al vostro HR.</h3><p>Scriveteci a y.fitasse@bvalue.it: vi rispondiamo entro un giorno lavorativo con le date per la demo.</p></div><a class="btn p" href="mailto:y.fitasse@bvalue.it?subject=Richiesta%20demo%20bValue%20HR">Prenota una demo</a></div>
+  <div class="wl">
+  <div>
+  <h2 style="margin-top:22px">I primi 100 provano HARI AI gratis.</h2>
+  <p class="lead" style="color:#e8f2ff">Entrate nella lista d'attesa: vi diamo uno spazio bValue con l'AI attiva e vi accompagniamo a usarla sui vostri casi, dalla selezione alla formazione.</p>
+  <ul><li>Prova gratuita e senza impegno</li><li>Sessione guidata con il team bValue</li><li>Posti assegnati a gruppi, in ordine di iscrizione</li><li>Per aziende sopra i 100 dipendenti</li></ul>
+  <p class="wlnote">Rispondiamo entro un giorno lavorativo da y.fitasse@bvalue.it, con la data del vostro gruppo.</p>
+  </div>
+  <div>
+  <div id="grazie" class="wlok" role="status" hidden><h3 style="margin:0 0 6px">Grazie, siete in lista.</h3><p style="margin:0">Entro un giorno lavorativo vi scriviamo da y.fitasse@bvalue.it per dirvi se c'è posto e quando parte la vostra prova.</p></div>
+  <form id="wlform" class="wlform" action="https://formsubmit.co/y.fitasse@bvalue.it" method="POST">
+    <input type="hidden" name="_subject" value="Lista d'attesa HARI AI">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://www.bvaluehr.com/#grazie">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="Provenienza" id="fonte" value="sito">
+    <label>Nome e cognome<input name="Nome" required autocomplete="name"></label>
+    <label>Email aziendale<input type="email" name="Email" required autocomplete="email"></label>
+    <label>Azienda<input name="Azienda" required autocomplete="organization"></label>
+    <label>Sito dell'azienda<input name="Sito" placeholder="www.azienda.it" autocomplete="url"></label>
+    <label>Ruolo<select name="Ruolo" required><option value="">Scegliete</option><option>Direttore o responsabile HR</option><option>Titolare o direttore generale</option><option>Specialista HR</option><option>Altro</option></select></label>
+    <label>Dipendenti<select name="Dipendenti" required><option value="">Scegliete</option><option>Meno di 100</option><option>100-249</option><option>250-499</option><option>500-999</option><option>1.000 e oltre</option></select></label>
+    <label>Settore<input name="Settore" placeholder="Es. manifattura, servizi"></label>
+    <label>Software HR di oggi<input name="Software HR" placeholder="Es. Excel, Zucchetti, nessuno"></label>
+    <fieldset class="full"><legend>Cosa vorreste fare con l'AI</legend>
+      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Selezione del personale"> Selezione del personale</label>
+      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Formazione"> Formazione</label>
+      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Risposte ai dipendenti"> Risposte ai dipendenti</label>
+      <label class="ck"><input type="checkbox" name="Bisogni AI" value="Trasparenza salariale"> Trasparenza salariale</label>
+    </fieldset>
+    <label class="full">Quando pensate di scegliere un nuovo sistema HR<select name="Tempi" required><option value="">Scegliete</option><option>Entro 3 mesi</option><option>Tra 3 e 6 mesi</option><option>Tra 6 e 12 mesi</option><option>Solo curiosità per ora</option></select></label>
+    <label class="ck full"><input type="checkbox" name="Privacy" value="Accettata" required> <span>Ho letto l'<a href="privacy-lista.html" target="_blank" rel="noopener">informativa privacy</a> e chiedo di entrare nella lista d'attesa.</span></label>
+    <label class="ck full"><input type="checkbox" name="Novita" value="Si"> Voglio ricevere le novità di bValue HR (facoltativo).</label>
+    <button class="btn p full" type="submit">Entra nella lista d'attesa</button>
+  </form>
+  </div>
+  </div>
 </div></section>
 
-<footer><div class="in"><div><b style="color:var(--ink)">bValue HR</b> è un prodotto di Chatfit SRL · P.IVA 03035010218</div><a href="https://www.bvalue.it/login">Accedi alla piattaforma</a></div></footer>
+<footer><div class="in"><div><b style="color:var(--ink)">bValue HR</b> è un prodotto di Chatfit SRL · P.IVA 03035010218</div><span><a href="privacy-lista.html">Privacy</a> · <a href="https://www.bvalue.it/login">Accedi alla piattaforma</a></span></div></footer>
 
 <script>
 {
@@ -376,6 +419,8 @@ document.getElementById('tl').innerHTML=[['Dal 7/6/2026','Negli annunci va indic
 const mx=55000;
 document.getElementById('bars').innerHTML=[['Factorial','da 18.000 € l\'anno',18000,18000],['Personio','da 18.000 $ l\'anno',18000,18000],['HiBob','28.800-50.400 $ l\'anno',28800,50400]].map(b=>`<div class="br"><div class="lbl">${b[0]}<span>${b[1]}</span></div><div class="t"><i style="left:0;width:${b[2]/mx*100}%"></i>${b[3]>b[2]?`<i class="r" style="left:${b[2]/mx*100}%;width:${(b[3]-b[2])/mx*100}%"></i>`:''}</div></div>`).join('');
 
+const q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('fonte');if(src)document.getElementById('fonte').value=src.slice(0,60);
+if(location.hash==='#grazie'){document.getElementById('grazie').hidden=false;document.getElementById('wlform').hidden=true;document.getElementById('lista').scrollIntoView()}
 }
 </script>
 </body>
