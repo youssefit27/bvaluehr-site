@@ -88,10 +88,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:15px}
 .tr{height:10px;border-radius:6px;background:#eaf1fb;overflow:hidden}.tr i{display:block;height:100%;border-radius:6px;background:#2E7CF6}
 @media(max-width:700px){.wb{grid-template-columns:minmax(0,1fr)}.sd{display:none}.mn{grid-template-columns:minmax(0,1fr)}}
 /* logos strip / numbers */
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;text-align:center}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;text-align:center}
 .nums b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--blue);line-height:1.1}
 .nums span{color:var(--soft);font-size:15px}
-@media(max-width:700px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}}
 /* AI */
 .ai{background:var(--sky)}
 .feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,80px)}
@@ -216,7 +216,7 @@ footer a{color:var(--blue);font-weight:600}
 <header class="hero band" id="top"><div class="in">
   <span class="pill"><b>100 posti</b>Provate gratis Vali, l'assistente HR con AI di bValue</span>
   <h1>L'intelligenza artificiale che lavora <em>insieme</em> al vostro HR.</h1>
-  <p class="lead" style="margin-inline:auto">bValue è la piattaforma HR con l'AI dentro: legge i curricula, risponde sui dati del personale, crea la formazione. Una suite completa come quelle delle multinazionali, pensata per le aziende sopra i 100 dipendenti, a un prezzo pensato per le aziende italiane.</p>
+  <p class="lead" style="margin-inline:auto">bValue è la piattaforma HR con l'AI dentro: legge i curricula, risponde ai dipendenti su ferie, turni e cedolini, crea la formazione. Una suite completa come quelle delle multinazionali, pensata per le aziende sopra i 100 dipendenti, a un prezzo pensato per le aziende italiane.</p>
   <div class="cta"><a class="btn p" href="#lista">Entra nella lista d'attesa</a><a class="btn g" href="#ai">Scopri Vali</a></div>
   <small>I primi 100 provano Vali gratis, sui loro casi veri. Per aziende sopra i 100 dipendenti.</small>
 
@@ -229,9 +229,10 @@ footer a{color:var(--blue);font-weight:600}
           <div class="kp"><div><small>Presenti oggi</small><b>312</b><span class="up">96% del previsto</span></div><div><small>Candidati nuovi</small><b>128</b><span class="up">12 in linea con il ruolo</span></div><div><small>Formazione completata</small><b>87%</b><span class="up">+9 punti nel mese</span></div></div>
           <div class="box"><h4 class="chat who"><span class="spark" id="sp1"></span>Vali</h4>
             <div class="chat">
-              <div class="q">Chi ha i corsi di sicurezza in scadenza a gennaio?</div>
-              <div class="a">Sono 14 persone, 9 nel reparto produzione. Ho preparato l'elenco e una bozza di convocazione al corso del 20 gennaio.</div>
-              <div class="q">Perfetto, mandala ai responsabili.</div>
+              <div class="q">Qual è il mio turno di lunedì?</div>
+              <div class="a">Lunedì sei di turno dalle 8:00 alle 16:00, reparto produzione.</div>
+              <div class="q">Lunedì entro alle 10, ho una visita medica.</div>
+              <div class="a">Ho preparato la richiesta di permesso per lunedì dalle 8:00 alle 10:00. La confermi? Poi passa al tuo responsabile.</div>
             </div>
           </div>
           <div class="box"><h4>Ore di assenza per reparto</h4><div id="r1"></div></div>
@@ -239,7 +240,7 @@ footer a{color:var(--blue);font-weight:600}
       </div>
     </div>
     <div class="float f1"><div class="chat who" style="margin-bottom:8px"><span class="spark" id="sp2"></span>Recruiting AI</div><div class="cand" id="c1"></div></div>
-    <div class="float f2"><b>Richiesta ferie</b><div style="color:#6a7c99;margin:4px 0 10px">23-27 dicembre · 5 giorni</div><div style="display:flex;gap:8px"><span class="score s1">Approvata</span><span style="color:#6a7c99">da app</span></div></div>
+    <div class="float f2"><b>Richiesta ferie</b><div style="color:#6a7c99;margin:4px 0 10px">23-27 dicembre · 5 giorni</div><div style="display:flex;gap:8px"><span class="score s1">Approvata</span><span style="color:#6a7c99">da WhatsApp</span></div></div>
     <div class="float f3"><b>Trasparenza salariale</b><div style="color:#6a7c99;margin:4px 0 8px">Report pronto per il 7/6/2027</div><div class="tr"><i style="width:82%;background:#2BC48A"></i></div></div>
     <p class="note">Schermate illustrative con dati inventati.</p>
   </div>
@@ -247,9 +248,8 @@ footer a{color:var(--blue);font-weight:600}
 
 <section class="band" style="padding-block:clamp(36px,5vw,64px)"><div class="in nums">
   <div><b>20</b><span>moduli in una sola piattaforma</span></div>
-  <div><b>3</b><span>funzioni con AI già attive</span></div>
+  <div><b>2</b><span>funzioni AI già attive. Vali in prova</span></div>
   <div><b>5</b><span>lingue per ogni dipendente</span></div>
-  <div><b>Web + app</b><span>iOS e Android</span></div>
 </div></section>
 
 <section class="band ai" id="ai"><div class="in">
@@ -258,14 +258,14 @@ footer a{color:var(--blue);font-weight:600}
 
   <div class="feat">
     <div><span class="tag">Assistente</span><h3 style="font-size:clamp(24px,2.6vw,32px)">Chiedete, Vali risponde.</h3>
-      <p class="lead">Domande in italiano sui dati del personale: presenze, scadenze, formazione, organico. Risposte e documenti pronti, senza esportare fogli Excel.</p>
-      <ul><li>Report pronti per la direzione</li><li>Scadenze di visite e corsi sotto controllo</li><li>Vede solo i dati che il vostro ruolo può vedere</li></ul></div>
+      <p class="lead">I dipendenti chiedono a Vali ferie, turni e cedolini, anche su WhatsApp. Vali raccoglie le richieste, chiede conferma e le passa al flusso di approvazione. Se non sa rispondere, apre una richiesta all'HR.</p>
+      <ul><li>Risponde anche su WhatsApp</li><li>Passa all'HR quello che non sa</li><li>Risponde solo da fonti approvate dall'HR e non salva niente senza un «sì»</li></ul></div>
     <div class="win"><div class="wbar"><i></i><i></i><i></i><span>Vali</span></div>
       <div style="padding:18px" class="chat">
-        <div class="q">Quanti dipendenti sono entrati nel 2026 e quanti hanno superato la prova?</div>
-        <div class="a"><b>34 ingressi</b>, 31 hanno superato il periodo di prova (91%). 3 sono ancora in prova e finiscono a febbraio.</div>
-        <div class="box" style="margin-top:4px"><h4>Ingressi per trimestre</h4><div id="r2"></div></div>
-        <div class="q">Preparami una slide per il consiglio.</div>
+        <div class="q">Posso prendere ferie venerdì 15?</div>
+        <div class="a">Ho preparato la richiesta di ferie per venerdì 15. La confermi?</div>
+        <div class="q">Sì.</div>
+        <div class="a">Fatto: la richiesta è passata al tuo responsabile per l'approvazione.</div>
       </div></div>
   </div>
 
@@ -344,7 +344,7 @@ footer a{color:var(--blue);font-weight:600}
     <tr><td>"Abbiamo già il programma paghe."</td><td>Perfetto: bValue non lo sostituisce, aggiunge tutto il resto attorno.</td></tr>
     <tr><td>"Cambiare sistema richiede troppo tempo."</td><td>Si parte con un modulo e importiamo i vostri file. Nessun progetto di mesi.</td></tr>
     <tr><td>"I nostri operai non hanno il computer."</td><td>Timbrano, chiedono ferie e seguono i corsi dal telefono.</td></tr>
-    <tr><td>"E l'AI è sicura?"</td><td>L'AI propone, la persona decide. Vali vede solo ciò che il ruolo dell'utente può vedere.</td></tr>
+    <tr><td>"E l'AI è sicura?"</td><td>L'AI propone, la persona decide. Vali risponde solo da fonti approvate dall'HR e non salva niente senza un «sì».</td></tr>
   </tbody></table></div>
 </div></section>
 <section class="band" id="avvio"><div class="in">
@@ -356,7 +356,7 @@ footer a{color:var(--blue);font-weight:600}
     <div class="step"><h3>Caricamento dei dati</h3><p>Anagrafiche e documenti da Excel o dai file del consulente paghe.</p></div>
     <div class="step"><h3>Avvio e supporto</h3><p>Formazione per HR e responsabili, poi assistenza diretta.</p></div>
   </div>
-  <div class="tags"><span>Microsoft</span><span>Google</span><span>Indeed</span><span>LinkedIn Learning</span><span>Provisus</span><span>Excel e CSV</span><span>FTP</span><span>App iOS e Android</span></div>
+  <div class="tags"><span>Microsoft</span><span>Google</span><span>Indeed</span><span>LinkedIn Learning</span><span>Provisus</span><span>Excel e CSV</span><span>FTP</span></div>
 </div></section>
 
 <section class="band end" id="lista"><div class="in"><span id="demo"></span>
@@ -408,7 +408,6 @@ const spark='<svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20 10l-5.8 1.9L12 1
 for(const id of ['sp1','sp2']){const e=document.getElementById(id);if(e)e.innerHTML=spark}
 const rows=(el,d)=>{document.getElementById(el).innerHTML=d.map(r=>`<div class="row"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]}%;${r[3]?'background:'+r[3]:''}"></i></div><b>${r[2]}</b></div>`).join('')};
 rows('r1',[['Produzione',78,'412 h'],['Logistica',52,'276 h'],['Uffici',30,'158 h'],['Vendite',22,'117 h','#FFC845']]);
-rows('r2',[['T1',70,'10'],['T2',90,'13'],['T3',45,'6'],['T4',35,'5','#2BC48A']]);
 const av=(c,s)=>`<svg class="av" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="${c}"/><circle cx="18" cy="15" r="6" fill="${s}"/><path d="M7 31q11-14 22 0" fill="${s}"/></svg>`;
 const C=[['#dbe9ff','#8a5a3c','Candidato A','8 anni in manutenzione','92%','s1'],['#ffe9d6','#f1c7a0','Candidata B','PLC e meccanica','86%','s1'],['#e4f7ee','#5b3a28','Candidato C','Neodiplomato tecnico','64%','s2'],['#eef2f8','#e2b48c','Candidata D','Esperienza in altro settore','41%','s3']];
 const cand=n=>C.slice(0,n).map(c=>`<div>${av(c[0],c[1])}<span><b>${c[2]}</b><small>${c[3]}</small></span><span class="score ${c[5]}">${c[4]}</span></div>`).join('');
