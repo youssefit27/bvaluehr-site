@@ -4,7 +4,19 @@
   try {
     if (document.visibilityState === 'prerender') return;
     var q = new URLSearchParams(location.search);
-    var f = (q.get('utm_source') || q.get('fonte') || 'sito').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'sito';
+    // Senza parametro nel link: la fonte viene dal sito da cui si arriva (solo il nome del dominio, mai l'indirizzo intero).
+    var r = '';
+    try { r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (e) {}
+    var ref = '';
+    if (r && !/(^|\.)bvaluehr\.com$/.test(r)) {
+      var m = [['google', /(^|\.)google\./], ['bing', /(^|\.)bing\.com$/], ['duckduckgo', /duckduckgo\.com$/],
+        ['yahoo', /(^|\.)yahoo\./], ['ecosia', /ecosia\.org$/], ['yandex', /(^|\.)yandex\./],
+        ['linkedin', /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/], ['facebook', /(^|\.)facebook\.com$|(^|\.)fb\.com$/],
+        ['instagram', /instagram\.com$/], ['chatgpt', /chatgpt\.com$|openai\.com$/], ['bvalue-it', /(^|\.)bvalue\.it$/]];
+      for (var i = 0; i < m.length && !ref; i++) if (m[i][1].test(r)) ref = m[i][0];
+      ref = ref || 'altro-sito';
+    }
+    var f = (q.get('utm_source') || q.get('fonte') || ref || 'sito').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'sito';
     if (navigator.webdriver) f = 'automatico';            // browser comandati da programmi (prove, robot)
     var g = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date()); // AAAA-MM-GG
     var P = 'projects/bvalue-lista-attesa/databases/(default)/documents';
