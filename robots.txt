@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /anteprima-clienti-vera-hr/
 
 Sitemap: https://www.bvaluehr.com/sitemap.xml
