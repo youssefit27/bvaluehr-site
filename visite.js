@@ -17,6 +17,11 @@
       ref = ref || 'altro-sito';
     }
     var f = (q.get('utm_source') || q.get('fonte') || ref || 'sito').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'sito';
+    // Su una pagina guida, se la fonte non viene dal link (?fonte=), si aggiunge la pagina d'arrivo: es. google-g-software.
+    // Così si sa quale guida porta le visite da Google e dagli altri siti. Solo il nome breve della pagina, mai l'indirizzo.
+    var pag = { 'trasparenza-retributiva': 'g-trasparenza', 'annunci-lavoro-fascia-retributiva': 'g-annunci',
+      'software-hr-aziende-100-dipendenti': 'g-software' }[location.pathname.replace(/^\/|\.html$|\/$/g, '')] || '';
+    if (pag && !q.get('utm_source') && !q.get('fonte')) f = (f + '-' + pag).slice(0, 40);
     if (navigator.webdriver) f = 'automatico';            // browser comandati da programmi (prove, robot)
     var g = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date()); // AAAA-MM-GG
     var P = 'projects/bvalue-lista-attesa/databases/(default)/documents';
