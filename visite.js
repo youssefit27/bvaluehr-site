@@ -26,14 +26,29 @@
     var g = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date()); // AAAA-MM-GG
     var P = 'projects/bvalue-lista-attesa/databases/(default)/documents';
     var base = window.VISITE_BASE || 'https://firestore.googleapis.com/v1/';
-    fetch(base + P + ':commit?key=AIzaSyDQc6DBN6l7RErp88-gmVFjHeJoz1_kiJo', {
-      method: 'POST', keepalive: true, credentials: 'omit',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ writes: [{
-        update: { name: P + '/visite/' + g + '_' + f, fields: { giorno: { stringValue: g }, fonte: { stringValue: f } } },
-        updateMask: { fieldPaths: ['giorno', 'fonte'] },
-        updateTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }]
-      }] })
-    }).catch(function () {});
+    var conta = function (fonte) {
+      fetch(base + P + ':commit?key=AIzaSyDQc6DBN6l7RErp88-gmVFjHeJoz1_kiJo', {
+        method: 'POST', keepalive: true, credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ writes: [{
+          update: { name: P + '/visite/' + g + '_' + fonte, fields: { giorno: { stringValue: g }, fonte: { stringValue: fonte } } },
+          updateMask: { fieldPaths: ['giorno', 'fonte'] },
+          updateTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }]
+        }] })
+      }).catch(function () {});
+    };
+    conta(f);
+    // Due passi del modulo della lista, una volta per pagina aperta: modulo visto e modulo iniziato (primo campo toccato).
+    // Non sono visite: hanno il prefisso "passo-" e vanno tolti dal totale. Mai i dati scritti nel modulo.
+    var modulo = document.getElementById('wlform');
+    if (modulo && !navigator.webdriver) {
+      modulo.addEventListener('focusin', function () { conta('passo-modulo-iniziato'); }, { once: true });
+      if ('IntersectionObserver' in window) {
+        var oss = new IntersectionObserver(function (v) {
+          if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); conta('passo-modulo-visto'); }
+        }, { threshold: 0.1 });
+        oss.observe(modulo);
+      }
+    }
   } catch (e) {}
 })();
