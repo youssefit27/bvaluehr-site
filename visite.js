@@ -41,11 +41,14 @@
     // Due passi del modulo della lista, una volta per pagina aperta: modulo visto e modulo iniziato (primo campo toccato).
     // Non sono visite: hanno il prefisso "passo-" e vanno tolti dal totale. Mai i dati scritti nel modulo.
     var modulo = document.getElementById('wlform');
+    // Chi arriva dai post o dalle guide atterra già sul modulo: i suoi passi si contano a parte (-post, -guida).
+    // Senza finale = chi apre la home da sé.
+    var gr = /^(linkedin|risposta-vera-hr)/.test(f) ? '-post' : /^guida-/.test(f) ? '-guida' : '';
     if (modulo && !navigator.webdriver) {
-      modulo.addEventListener('focusin', function () { conta('passo-modulo-iniziato'); }, { once: true });
+      modulo.addEventListener('focusin', function () { conta('passo-modulo-iniziato' + gr); }, { once: true });
       if ('IntersectionObserver' in window) {
         var oss = new IntersectionObserver(function (v) {
-          if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); conta('passo-modulo-visto'); }
+          if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); conta('passo-modulo-visto' + gr); }
         }, { threshold: 0.1 });
         oss.observe(modulo);
       }
