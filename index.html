@@ -191,6 +191,8 @@ footer a{color:var(--blue);font-weight:600}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
 .wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
 @media(max-width:900px){.wl{grid-template-columns:minmax(0,1fr)}}
+/* telefono: prima i campi, poi vantaggi e nota */
+@media(max-width:700px){.wl{gap:0}.wl>div:first-child{display:contents}.wl>div:first-child>ul,.wl>div:first-child>.wlnote{order:1}#lista{padding-top:36px}}
 .wlnote{color:#e8f2ff;font-size:15px;margin-top:18px}
 .wlform{margin-top:22px}
 .wlform[hidden]{display:none}
