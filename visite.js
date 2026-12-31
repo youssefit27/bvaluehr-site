@@ -20,8 +20,9 @@
     // Su una pagina guida, se la fonte non viene dal link (?fonte=), si aggiunge la pagina d'arrivo: es. google-g-software.
     // Così si sa quale guida porta le visite da Google e dagli altri siti. Solo il nome breve della pagina, mai l'indirizzo.
     var pag = { 'trasparenza-retributiva': 'g-trasparenza', 'annunci-lavoro-fascia-retributiva': 'g-annunci',
-      'software-hr-aziende-100-dipendenti': 'g-software' }[location.pathname.replace(/^\/|\.html$|\/$/g, '')] || '';
-    if (pag && !q.get('utm_source') && !q.get('fonte')) f = (f + '-' + pag).slice(0, 40);
+      'software-hr-aziende-100-dipendenti': 'g-software', 'conservazione-cv-candidati': 'g-cv' }[location.pathname.replace(/^\/|\.html$|\/$/g, '')] || '';
+    // I link di ChatGPT portano utm_source=chatgpt.com: anche lì si aggiunge la pagina (senza finale = home).
+    if (pag && ((!q.get('utm_source') && !q.get('fonte')) || /^chatgpt/.test(f))) f = (f + '-' + pag).slice(0, 40);
     if (navigator.webdriver) f = 'automatico';            // browser comandati da programmi (prove, robot)
     var g = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Rome' }).format(new Date()); // AAAA-MM-GG
     var P = 'projects/bvalue-lista-attesa/databases/(default)/documents';
@@ -45,10 +46,15 @@
     // Senza finale = chi apre la home da sé.
     var gr = /^(linkedin|risposta-vera-hr)/.test(f) ? '-post' : /^guida-/.test(f) ? '-guida' : '';
     if (modulo && !navigator.webdriver) {
-      modulo.addEventListener('focusin', function () { conta('passo-modulo-iniziato' + gr); }, { once: true });
+      // Chi apre la home da sé con uno schermo da telefono (stessa larghezza del CSS, 700 px) si conta anche a parte.
+      // Solo la larghezza dello schermo, nessun dato sul dispositivo.
+      var tel = !gr && window.matchMedia && matchMedia('(max-width:700px)').matches;
+      var passo = function (nome) { conta('passo-' + nome + gr); if (tel) conta('passo-tel-' + nome); };
+      if (tel) conta('passo-tel-visita');
+      modulo.addEventListener('focusin', function () { passo('modulo-iniziato'); }, { once: true });
       if ('IntersectionObserver' in window) {
         var oss = new IntersectionObserver(function (v) {
-          if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); conta('passo-modulo-visto' + gr); }
+          if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); passo('modulo-visto'); }
         }, { threshold: 0.1 });
         oss.observe(modulo);
       }
