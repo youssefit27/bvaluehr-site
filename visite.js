@@ -52,6 +52,10 @@
       var passo = function (nome) { conta('passo-' + nome + gr); if (tel) conta('passo-tel-' + nome); };
       if (tel) conta('passo-tel-visita');
       modulo.addEventListener('focusin', function () { passo('modulo-iniziato'); }, { once: true });
+      // Quante volte si apre la richiesta di demo (#demo), una volta per pagina aperta.
+      var demoContata = false;
+      var guardaDemo = function () { if (!demoContata && location.hash === '#demo') { demoContata = true; passo('demo-aperta'); } };
+      addEventListener('hashchange', guardaDemo); guardaDemo();
       if ('IntersectionObserver' in window) {
         var oss = new IntersectionObserver(function (v) {
           if (v.some(function (x) { return x.isIntersecting; })) { oss.disconnect(); passo('modulo-visto'); }

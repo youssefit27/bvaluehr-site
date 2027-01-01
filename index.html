@@ -191,7 +191,8 @@ footer a{color:var(--blue);font-weight:600}
 .note{font-size:13px;color:var(--soft);text-align:center;margin-top:14px}
 .wl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
 @media(max-width:900px){.wl{grid-template-columns:minmax(0,1fr)}}
-.wlnote{color:#e8f2ff;font-size:15px;margin-top:18px}
+.wlnote{color:#e8f2ff;font-size:15px;margin-top:18px}.wlnote a{color:#fff;font-weight:700}
+.modo-demo,#lista.demo .modo-lista{display:none}#lista.demo div.modo-demo{display:block}#lista.demo span.modo-demo{display:inline}
 .wlform{margin-top:22px}
 .wlform[hidden]{display:none}
 .wlform fieldset{border:1.5px solid #dbe6f6;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
@@ -221,8 +222,8 @@ footer a{color:var(--blue);font-weight:600}
   <span class="pill"><b>100 posti</b>Provate gratis Vera HR, l'assistente HR con AI di bValue</span>
   <h1>L'intelligenza artificiale che lavora <em>insieme</em> al vostro HR.</h1>
   <p class="lead" style="margin-inline:auto">bValue è la piattaforma HR con l'AI dentro: legge i curricula, crea la formazione e, con Vera HR (in prova), potrà rispondere ai dipendenti su ferie, turni e cedolini. Una suite completa come quelle delle multinazionali, pensata per le aziende sopra i 100 dipendenti, a un prezzo pensato per le aziende italiane.</p>
-  <div class="cta"><a class="btn p" href="#lista">Entra nella lista d'attesa</a><a class="btn g" href="#ai">Scopri Vera HR</a></div>
-  <small>I primi 100 provano Vera HR gratis, sui loro casi veri. Per aziende sopra i 100 dipendenti.</small>
+  <div class="cta"><a class="btn p" href="#lista">Entra nella lista d'attesa</a><a class="btn g" href="#demo">Chiedi una demo</a></div>
+  <small>I primi 100 provano Vera HR gratis, sui loro casi veri. Per aziende sopra i 100 dipendenti. <a href="#ai">Scopri Vera HR</a></small>
 
   <div class="stage">
     <div class="win" aria-label="Schermata di esempio di bValue con Vera HR">
@@ -253,13 +254,23 @@ footer a{color:var(--blue);font-weight:600}
 <section class="band end" id="lista"><div class="in"><span id="demo"></span>
   <div class="wl">
   <div>
+  <div class="modo-lista">
   <h2>I primi 100 provano Vera HR gratis.</h2>
   <p class="lead" style="color:#e8f2ff">Entrate nella lista d'attesa: vi diamo uno spazio bValue con l'AI attiva e vi accompagniamo a usarla sui vostri casi, dalla selezione alla formazione.</p>
   <ul><li>Prova gratuita e senza impegno</li><li>Sessione guidata con il team bValue</li><li>Posti assegnati a gruppi, in ordine di iscrizione</li><li>Per aziende sopra i 100 dipendenti</li></ul>
   <p class="wlnote">Rispondiamo entro un giorno lavorativo da y.fitasse@bvalue.it, con la data del vostro gruppo.</p>
+  <p class="wlnote">Volete prima vedere la piattaforma? <a href="#demo">Chiedi una demo</a></p>
+  </div>
+  <div class="modo-demo">
+  <h2>Vedete bValue HR sui vostri casi.</h2>
+  <p class="lead" style="color:#e8f2ff">Diteci chi siete e cosa vi interessa: vi mostriamo la piattaforma partendo dal vostro lavoro di tutti i giorni.</p>
+  <ul><li>Demo gratuita e senza impegno</li><li>Solo i moduli che vi interessano</li><li>Giorno e ora scelti insieme, via email</li><li>Per aziende sopra i 100 dipendenti</li></ul>
+  <p class="wlnote">Rispondiamo entro un giorno lavorativo da y.fitasse@bvalue.it, per fissare la demo.</p>
+  <p class="wlnote">Volete provare Vera HR gratis? <a href="#lista">Entra nella lista d'attesa</a></p>
+  </div>
   </div>
   <div>
-  <div id="grazie" class="wlok" role="status" hidden><h3 style="margin:0 0 6px">Grazie, siete in lista.</h3><p style="margin:0">Entro un giorno lavorativo vi scriviamo da y.fitasse@bvalue.it per dirvi se c'è posto e quando parte la vostra prova.</p></div>
+  <div id="grazie" class="wlok" role="status" hidden><div class="modo-lista"><h3 style="margin:0 0 6px">Grazie, siete in lista.</h3><p style="margin:0">Entro un giorno lavorativo vi scriviamo da y.fitasse@bvalue.it per dirvi se c'è posto e quando parte la vostra prova.</p></div><div class="modo-demo"><h3 style="margin:0 0 6px">Grazie, richiesta ricevuta.</h3><p style="margin:0">Entro un giorno lavorativo vi scriviamo da y.fitasse@bvalue.it per fissare la demo.</p></div></div>
   <form id="wlform" class="wlform" novalidate>
     <input type="text" name="sito_web_2" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="Provenienza" id="fonte" value="sito">
@@ -268,7 +279,7 @@ footer a{color:var(--blue);font-weight:600}
     <label>Azienda<input name="Azienda" required autocomplete="organization"></label>
     <label>Ruolo<select name="Ruolo" required><option value="">Scegliete</option><option>Direttore o responsabile HR</option><option>Titolare o direttore generale</option><option>Specialista HR</option><option>Altro</option></select></label>
     <label class="full">Dipendenti<select name="Dipendenti" required><option value="">Scegliete</option><option>Meno di 100</option><option>100-249</option><option>250-499</option><option>500-999</option><option>1.000 e oltre</option></select></label>
-    <fieldset class="full"><legend>Cosa vorreste fare con l'AI</legend>
+    <fieldset class="full"><legend><span class="modo-lista">Cosa vorreste fare con l'AI</span><span class="modo-demo">Cosa vi interessa vedere</span></legend>
       <label class="ck"><input type="checkbox" name="bisogni" value="Assistente ai dipendenti"> Assistente ai dipendenti</label>
       <label class="ck"><input type="checkbox" name="bisogni" value="Assistente all'HR"> Assistente all'HR</label>
       <label class="ck"><input type="checkbox" name="bisogni" value="Gestione presenze e assenze"> Gestione presenze e assenze</label>
@@ -283,7 +294,7 @@ footer a{color:var(--blue);font-weight:600}
       <label>Settore<input name="Settore" placeholder="Es. manifattura, servizi"></label>
       <label>Software HR di oggi<input name="Software HR" placeholder="Es. Excel, Zucchetti, nessuno"></label>
     </div></details>
-    <label class="ck full"><input type="checkbox" name="Privacy" value="Accettata" required> <span>Ho letto l'<a href="privacy-lista.html" target="_blank" rel="noopener">informativa privacy</a> e chiedo di entrare nella lista d'attesa.</span></label>
+    <label class="ck full"><input type="checkbox" name="Privacy" value="Accettata" required> <span>Ho letto l'<a href="privacy-lista.html" target="_blank" rel="noopener">informativa privacy</a> e chiedo <span class="modo-lista">di entrare nella lista d'attesa</span><span class="modo-demo">una demo di bValue HR</span>.</span></label>
     <label class="ck full"><input type="checkbox" name="Novita" value="Si"> Voglio ricevere le novità di bValue HR (facoltativo).</label>
     <p id="wlmsg" class="full wlerr" role="alert" hidden></p>
     <button class="btn p full" type="submit">Entra nella lista d'attesa</button>
@@ -373,7 +384,7 @@ footer a{color:var(--blue);font-weight:600}
   <p class="lead" style="margin:0">Costo indicativo di un anno per un'azienda di 300 dipendenti, solo per la base. Recruiting, performance, formazione e AI spesso si pagano a parte.</p>
   <div class="bars" id="bars"></div>
   <p class="src" style="margin-top:14px">Calcolo: prezzo per dipendente al mese × 300 × 12. Prezzi di partenza pubblicati o stimati da terzi, non preventivi: <a href="https://factorial.it/pricing">Factorial</a> (da 5 € al mese), <a href="https://peoplemanagingpeople.com/it/tools/prezzi-personio/">Personio</a> (da 5 $ al mese, People Managing People), <a href="https://www.vendr.com/marketplace/hibob">HiBob</a> (8-14 $ al mese per 100-500 dipendenti, Vendr).</p>
-  <div class="bvbox"><div><h3>bValue: 20 moduli e Vera HR, a un canone su misura</h3><p>Pagate i moduli che usate. Ve lo calcoliamo sulla vostra azienda, dopo la prova di Vera HR.</p></div><a class="btn p" href="#lista">Entra nella lista d'attesa</a></div>
+  <div class="bvbox"><div><h3>bValue: 20 moduli e Vera HR, a un canone su misura</h3><p>Pagate i moduli che usate. Ve lo calcoliamo sulla vostra azienda, dopo la demo o la prova di Vera HR.</p></div><a class="btn p" href="#demo">Chiedi una demo</a></div>
 </div></section>
 
 <section class="band" id="perche" style="background:var(--sky)"><div class="in">
@@ -411,6 +422,7 @@ footer a{color:var(--blue);font-weight:600}
   <h2 style="margin-top:22px">Provate Vera HR sui vostri casi veri.</h2>
   <p class="lead" style="color:#e8f2ff">I primi 100 la provano gratis, senza impegno. Per aziende sopra i 100 dipendenti.</p>
   <a class="btn g" href="#lista">Entra nella lista d'attesa</a>
+  <p class="wlnote">Oppure <a href="#demo">chiedi una demo</a> della piattaforma.</p>
 </div></section>
 
 <footer><div class="in"><div><b style="color:var(--ink)">bValue HR</b> è un prodotto di Chatfit SRL · P.IVA 03035010218</div><span><a href="privacy-lista.html">Privacy</a> · <a href="https://www.bvalue.it/login">Accedi alla piattaforma</a></span></div></footer>
@@ -453,7 +465,7 @@ const q=new URLSearchParams(location.search),src=q.get('utm_source')||q.get('fon
 if(!location.hash&&/^(linkedin|risposta-vera-hr)/i.test(src||''))document.getElementById('lista').scrollIntoView();
 }
 </script>
-<script src="visite.js?v=3" defer></script>
-<script type="module" src="lista.js"></script>
+<script src="visite.js?v=4" defer></script>
+<script type="module" src="lista.js?v=2"></script>
 </body>
 </html>
