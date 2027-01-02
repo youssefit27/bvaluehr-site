@@ -38,6 +38,17 @@
         }] })
       }).catch(function () {});
     };
+    // Pagina che i clienti aprono dalla mail di Vera HR: si conta a parte, con il prefisso "passo-", così non entra
+    // nelle visite del sito. Solo due numeri (pagina aperta, PDF aperto): non si sa quale azienda è.
+    if (/^\/vera-hr-clienti(\/|$)/.test(location.pathname) && !navigator.webdriver) {
+      conta('passo-vera-clienti-aperta');
+      var pdfContato = false;
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href$=".pdf"]');
+        if (a && !pdfContato) { pdfContato = true; conta('passo-vera-clienti-pdf'); }
+      });
+      return;
+    }
     conta(f);
     // Due passi del modulo della lista, una volta per pagina aperta: modulo visto e modulo iniziato (primo campo toccato).
     // Non sono visite: hanno il prefisso "passo-" e vanno tolti dal totale. Mai i dati scritti nel modulo.
